@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesap Silme Talebi - Benim Ritüelim</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B69 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #1A0B2E;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #FFD700;
+        }
+        
+        .info h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        .info p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 5px;
+        }
+        
+        .contact-info a {
+            color: #FFD700;
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 Hesap Silme Talebi</h1>
+            <p>Hesabınızı silmek için aşağıdaki formu doldurun</p>
+        </div>
+        
+        <form id="deleteForm">
+            <div class="form-group">
+                <label for="email">E-posta Adresiniz *</label>
+                <input type="email" id="email" name="email" placeholder="ornek@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="reason">Silme Nedeni</label>
+                <select id="reason" name="reason">
+                    <option value="">Neden seçiniz...</option>
+                    <option value="privacy">Gizlilik endişeleri</option>
+                    <option value="unused">Hesabı kullanmıyorum</option>
+                    <option value="technical">Teknik sorunlar</option>
+                    <option value="other">Diğer</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Ek Mesaj (İsteğe bağlı)</label>
+                <textarea id="message" name="message" placeholder="Hesap silme talebiniz hakkında ek bilgi verebilirsiniz..."></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Hesap Silme Talebini Gönder</button>
+        </form>
+        
+        <div class="info">
+            <h3>ℹ️ Bilgilendirme</h3>
+            <p>
+                Hesap silme talebiniz en geç 7 iş günü içinde işleme alınacaktır. 
+                Silme işlemi tamamlandığında e-posta adresinize bilgilendirme gönderilecektir.
+            </p>
+        </div>
+        
+        <div class="contact-info">
+            <p><strong>Benim Ritüelim</strong></p>
+            <p>E-posta: <a href="mailto:your-email@domain.com">your-email@domain.com</a></p>
+            <p>KVKK ve GDPR uyumlu</p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('deleteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const reason = document.getElementById('reason').value;
+            const message = document.getElementById('message').value;
+            
+            // E-posta oluştur
+            const subject = 'Hesap Silme Talebi - Benim Ritüelim';
+            const body = `
+Hesap Silme Talebi
+
+E-posta: ${email}
+Neden: ${reason || 'Belirtilmemiş'}
+Mesaj: ${message || 'Yok'}
+
+Tarih: ${new Date().toLocaleDateString('tr-TR')}
+            `.trim();
+            
+            // E-posta uygulamasını aç
+            const mailtoLink = `mailto:cevatcanonmak01@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoLink;
+            
+            // Başarı mesajı
+            alert('E-posta uygulamanız açılacak. Lütfen e-postayı gönderin.');
+        });
+    </script>
+</body>
+</html>
